@@ -3,98 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>AlQabis - القابس</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <title>القابس</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <div id="app">
-        <!-- Tabs -->
-        <main id="app-container">
-            <section id="tab1" class="tab-content active">
-                <div class="card hero-card">
-                    <button id="unplug-btn" class="main-gradient-btn">
-                        <span>اسحب القابس الآن</span>
-                    </button>
-                    <div class="steps">
-                        <span>أول حرف</span><span>←</span><span>اسحب القابس</span><span>←</span><span>زفير هادئ</span><span>←</span><span>تحرّك</span>
-                    </div>
+        <!-- Screen 1: Cool-down Gate -->
+        <section id="screen-1" class="screen active">
+            <div class="truth-container">
+                <p id="truth-message"></p>
+            </div>
+            <div class="breathing-circle" id="breath-circle">
+                <span id="breath-text">استعد</span>
+            </div>
+            <div class="slider-container">
+                <div class="slider-track" id="slider-track">
+                    <div class="slider-thumb" id="slider-thumb">≡</div>
                 </div>
-                <div class="card breathing-card">
-                    <div class="glow-circle" id="breath-circle"></div>
-                    <div id="breath-text">استعد للتنفس</div>
-                    <button id="toggle-breath" class="secondary-btn">ابدأ</button>
-                </div>
-                <div class="card timer-card">
-                    <div id="timer-display" class="monospace">15:00</div>
-                    <div class="timer-controls">
-                        <button id="timer-start">ابدأ</button>
-                        <button id="timer-reset">إعادة</button>
-                    </div>
-                </div>
-                <div class="card quick-actions">
-                    <div class="grid">
-                        <button class="action-item" data-action="cold-water">🚿 ماء بارد</button>
-                        <button class="action-item" data-action="move">🏃‍♂️ غيّر مكانك</button>
-                        <button class="action-item" data-action="phone-away">📱 ضع الهاتف</button>
-                        <button class="action-item" data-action="pushups">💪 10 ضغط</button>
-                    </div>
-                </div>
-            </section>
+                <span>اسحب للقابس</span>
+            </div>
+        </section>
 
-            <section id="tab2" class="tab-content">
-                <div class="card shower-timer">
-                    <div id="shower-timer-display" class="monospace">05:00</div>
-                    <button id="shower-start">ابدأ</button>
-                </div>
-                <div class="traps-list">
-                    <div class="card trap-item">فخ الفضول</div>
-                    <div class="card trap-item">فخ الـ ping</div>
-                    <div class="card trap-item">الخلوة</div>
-                    <div class="card trap-item">الأفكار أثناء الصلاة</div>
-                    <div class="card trap-item">اليقين في الطهارة</div>
-                </div>
-            </section>
+        <!-- Screen 2: Reset Hub -->
+        <section id="screen-2" class="screen">
+            <div class="hub-header">
+                <h2>مركز التحرر</h2>
+            </div>
+            <div class="tools-grid">
+                <div class="tool-card" id="tool-grid">1-9 التركيز</div>
+                <div class="tool-card" id="tool-math">حساب ذهني</div>
+                <div class="tool-card" id="tool-dhikr">ذكر (33)</div>
+                <div class="tool-card" id="tool-mirror">مرآة الحقيقة</div>
+                <div class="tool-card" id="tool-shower">توقيت الاستحمام</div>
+            </div>
+        </section>
 
-            <section id="tab3" class="tab-content">
-                <div class="card stats-card">
-                    <div id="counters-grid">
-                        <div class="counter">سحب القابس: <span id="unplug-count">0</span></div>
-                        <div class="counter">إيقاف ping: <span id="ping-count">0</span></div>
-                        <div class="counter">إغلاق الفضول: <span id="curiosity-count">0</span></div>
-                    </div>
-                </div>
-                <div class="card log-card">
-                    <ul id="log-list"></ul>
-                    <input type="text" id="note-input" placeholder="أضف ملاحظة...">
-                    <button id="copy-log">نسخ ليومياتي</button>
-                    <button id="clear-log">مسح الكل</button>
-                </div>
-            </section>
-
-            <section id="tab4" class="tab-content">
-                <div class="card anchor-card">
-                    <textarea id="anchor-textarea" placeholder="أدخل قاعدتك هنا"></textarea>
-                    <button id="save-anchor">حفظ</button>
-                </div>
-                <div class="card backup-card">
-                    <button id="export-json">تصدير (JSON)</button>
-                    <button id="import-json">استيراد (JSON)</button>
-                </div>
-            </section>
-        </main>
-
-        <!-- Bottom Navigation -->
-        <nav class="bottom-nav">
-            <button class="nav-tab active" data-target="tab1">فصل</button>
-            <button class="nav-tab" data-target="tab2">فخاخ</button>
-            <button class="nav-tab" data-target="tab3">مهارة</button>
-            <button class="nav-tab" data-target="tab4">قاعدة</button>
-        </nav>
+        <!-- Screen 3: Victory -->
+        <section id="screen-3" class="screen">
+            <div class="victory-content">
+                <h1>تمت المهمة</h1>
+                <p id="victory-stats"></p>
+                <button id="restart-btn">المزيد</button>
+                <button id="stats-btn">الإحصائيات والنسخ</button>
+            </div>
+        </section>
     </div>
-
     <script src="js/app.js"></script>
 </body>
 </html>

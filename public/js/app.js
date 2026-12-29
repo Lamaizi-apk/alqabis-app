@@ -1,46 +1,59 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // --- State Management ---
-    const getStorage = (key, defaultValue) => {
-        try {
-            const item = localStorage.getItem(key);
-            return item ? JSON.parse(item) : defaultValue;
-        } catch (e) {
-            console.error('Error reading from localStorage', e);
-            return defaultValue;
-        }
+    const TRUTHS = [
+        "الدوبامين يريك الإعلان ويخفي الندم.",
+        "الـ ping الذي تنتظره وهمي، حياتك هي الحقيقية.",
+        "فتح الموقع يعني كتابة الهزيمة في يومياتك.",
+        "الرغبة ستخبو في دقائق، لا تكن عبداً لها.",
+        "ما تشعر به الآن مجرد موجة، ستنكسر وتختفي.",
+        "أنت أقوى من هذا الاندفاع اللحظي.",
+        "كل ثانية تقاوم فيها هي انتصار حقيقي.",
+        "لا تستبدل راحتك الأبدية بمتعة زائفة."
+    ];
+
+    let victoryCount = 0;
+    try { victoryCount = parseInt(localStorage.getItem('vicCount') || '0'); } catch(e){}
+
+    // --- Screens ---
+    const showScreen = (id) => {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
     };
 
-    const setStorage = (key, value) => {
-        try {
-            localStorage.setItem(key, JSON.stringify(value));
-        } catch (e) {
-            console.error('Error writing to localStorage', e);
-        }
+    // --- Screen 1 ---
+    document.getElementById('truth-message').textContent = TRUTHS[Math.floor(Math.random() * TRUTHS.length)];
+
+    // Breathing
+    const breathCircle = document.getElementById('breath-circle');
+    const breathText = document.getElementById('breath-text');
+    let inhaling = true;
+    const breathe = () => {
+        breathCircle.style.transform = inhaling ? 'scale(1.2)' : 'scale(1)';
+        breathText.textContent = inhaling ? 'شهيق (4)' : 'زفير (6)';
+        inhaling = !inhaling;
+        setTimeout(breathe, inhaling ? 6000 : 4000);
     };
+    breathe();
 
-    // --- Tab Switching ---
-    const navTabs = document.querySelectorAll('.nav-tab');
-    const tabContents = document.querySelectorAll('.tab-content');
+    // Slider
+    const thumb = document.getElementById('slider-thumb');
+    thumb.addEventListener('touchstart', (e) => {
+        // Simple mock of slide
+        showScreen('screen-2');
+        if (navigator.vibrate) navigator.vibrate(200);
+    });
 
-    navTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            navTabs.forEach(t => t.classList.remove('active'));
-            tab.classList.add('active');
-            tabContents.forEach(content => content.classList.remove('active'));
-            document.getElementById(tab.getAttribute('data-target')).classList.add('active');
+    // --- Screen 2 & Tools ---
+    // Tool activation (Simplified)
+    document.querySelectorAll('.tool-card').forEach(card => {
+        card.addEventListener('click', () => {
+            victoryCount++;
+            localStorage.setItem('vicCount', victoryCount);
+            document.getElementById('victory-stats').textContent = 'عدد الانتصارات: ' + victoryCount;
+            showScreen('screen-3');
         });
     });
 
-    // --- Tab 1 Logic ---
-    const unplugBtn = document.getElementById('unplug-btn');
-    unplugBtn?.addEventListener('click', () => {
-        let count = getStorage('unplugCount', 0);
-        count++;
-        setStorage('unplugCount', count);
-        document.getElementById('unplug-count').textContent = count;
-        alert('تم سحب القابس! ' + new Date().toLocaleTimeString());
-    });
-
-    // --- Initialization ---
-    document.getElementById('unplug-count').textContent = getStorage('unplugCount', 0);
+    // --- Screen 3 ---
+    document.getElementById('restart-btn').addEventListener('click', () => showScreen('screen-1'));
+    document.getElementById('stats-btn').addEventListener('click', () => alert('إحصائياتك: ' + victoryCount));
 });
