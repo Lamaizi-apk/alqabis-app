@@ -1,9 +1,14 @@
+const showScreen = (id) => {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     const TRUTHS = [
         "الدوبامين يريك الإعلان ويخفي الندم.",
         "الـ ping الذي تنتظره وهمي، حياتك هي الحقيقية.",
         "فتح الموقع يعني كتابة الهزيمة في يومياتك.",
-        "الرغبة ستخبو في دقائق، لا تكن عبداً لها.",
+        "الرغبة ستهدأ في دقائق، لا تكن عبداً لها.",
         "ما تشعر به الآن مجرد موجة، ستنكسر وتختفي.",
         "أنت أقوى من هذا الاندفاع اللحظي.",
         "كل ثانية تقاوم فيها هي انتصار حقيقي.",
@@ -12,11 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let victoryCount = 0;
     try { victoryCount = parseInt(localStorage.getItem('vicCount') || '0'); } catch(e){}
-
-    const showScreen = (id) => {
-        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-        document.getElementById(id).classList.add('active');
-    };
 
     const completeTool = () => {
         victoryCount++;
@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
             container.appendChild(btn);
         });
     };
-    document.getElementById('tool-grid').addEventListener('click', initGrid);
+    document.getElementById('tool-grid').addEventListener('click', () => { initGrid(); showScreen('screen-tool-grid'); });
 
     // Math
     let mathQ = 0;
@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
             answers.appendChild(btn);
         });
     };
-    document.getElementById('tool-math').addEventListener('click', initMath);
+    document.getElementById('tool-math').addEventListener('click', () => { initMath(); showScreen('screen-tool-math'); });
 
     // Dhikr
     let dhikrCount = 0;
@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
         dhikrCount++;
         updateDhikr();
     });
-    document.getElementById('tool-dhikr').addEventListener('click', initDhikr);
+    document.getElementById('tool-dhikr').addEventListener('click', () => { initDhikr(); showScreen('screen-tool-dhikr'); });
 
     // Mirror
     let mirrorIdx = 0;
@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
             else updateMirror();
         };
     };
-    document.getElementById('tool-mirror').addEventListener('click', initMirror);
+    document.getElementById('tool-mirror').addEventListener('click', () => { initMirror(); showScreen('screen-tool-mirror'); });
 
     // Shower
     let showerInterval;
@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
         clearInterval(showerInterval);
         completeTool();
     };
-    document.getElementById('tool-shower').addEventListener('click', initShower);
+    document.getElementById('tool-shower').addEventListener('click', () => { initShower(); showScreen('screen-tool-shower'); });
 
     // --- Screen 3 & Modal ---
     document.getElementById('restart-btn').addEventListener('click', () => showScreen('screen-1'));
