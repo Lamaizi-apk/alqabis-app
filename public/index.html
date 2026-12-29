@@ -43,10 +43,24 @@
             <div class="victory-content">
                 <h1>تمت المهمة</h1>
                 <p id="victory-stats"></p>
-                <button id="restart-btn">المزيد</button>
-                <button id="stats-btn">الإحصائيات والنسخ</button>
+                <div class="victory-actions">
+                    <button id="restart-btn" class="btn-primary">المزيد</button>
+                    <button id="stats-btn" class="btn-secondary">الإحصائيات والنسخ</button>
+                </div>
             </div>
         </section>
+
+        <!-- Modal -->
+        <div id="stats-modal" class="modal">
+            <div class="modal-content">
+                <h2>الإحصائيات والنسخ</h2>
+                <div id="modal-stats-body"></div>
+                <button id="export-btn">تصدير JSON</button>
+                <input type="file" id="import-file" style="display:none">
+                <button id="import-btn">استيراد JSON</button>
+                <button id="close-modal" class="btn-secondary">إغلاق</button>
+            </div>
+        </div>
     </div>
     <script src="js/app.js"></script>
 </body>

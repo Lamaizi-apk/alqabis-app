@@ -37,13 +37,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Slider
     const thumb = document.getElementById('slider-thumb');
     thumb.addEventListener('touchstart', (e) => {
-        // Simple mock of slide
         showScreen('screen-2');
         if (navigator.vibrate) navigator.vibrate(200);
     });
 
     // --- Screen 2 & Tools ---
-    // Tool activation (Simplified)
     document.querySelectorAll('.tool-card').forEach(card => {
         card.addEventListener('click', () => {
             victoryCount++;
@@ -53,7 +51,27 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- Screen 3 ---
+    // --- Screen 3 & Modal ---
     document.getElementById('restart-btn').addEventListener('click', () => showScreen('screen-1'));
-    document.getElementById('stats-btn').addEventListener('click', () => alert('إحصائياتك: ' + victoryCount));
+
+    const modal = document.getElementById('stats-modal');
+    document.getElementById('stats-btn').addEventListener('click', () => {
+        document.getElementById('modal-stats-body').innerHTML = `
+            <p>مجموع الانتصارات: ${victoryCount}</p>
+        `;
+        modal.classList.add('active');
+    });
+
+    document.getElementById('close-modal').addEventListener('click', () => modal.classList.remove('active'));
+
+    // Export/Import
+    document.getElementById('export-btn').addEventListener('click', () => {
+        const data = JSON.stringify({ victoryCount });
+        const blob = new Blob([data], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'alqabis_backup.json';
+        a.click();
+    });
 });
