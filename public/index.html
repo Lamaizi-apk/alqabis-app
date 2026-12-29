@@ -38,6 +38,57 @@
             </div>
         </section>
 
+        <!-- Tool Screens -->
+        <section id="screen-tool-grid" class="screen">
+            <div class="tool-view">
+                <h2>التركيز 1-9</h2>
+                <div id="grid-container" class="grid-3x3"></div>
+                <p id="grid-timer">0.0s</p>
+                <button class="btn-secondary" onclick="showScreen('screen-2')">رجوع</button>
+            </div>
+        </section>
+
+        <section id="screen-tool-math" class="screen">
+            <div class="tool-view">
+                <h2>حساب ذهني</h2>
+                <p id="math-progress">1 / 5</p>
+                <div id="math-question"></div>
+                <div id="math-answers"></div>
+                <button class="btn-secondary" onclick="showScreen('screen-2')">رجوع</button>
+            </div>
+        </section>
+
+        <section id="screen-tool-dhikr" class="screen">
+            <div class="tool-view">
+                <h2>ذكر (33)</h2>
+                <p id="dhikr-phrase">سبحان الله</p>
+                <button id="dhikr-btn" class="big-circle">0 / 33</button>
+                <button class="btn-secondary" onclick="showScreen('screen-2')">رجوع</button>
+            </div>
+        </section>
+
+        <section id="screen-tool-mirror" class="screen">
+            <div class="tool-view">
+                <h2>مرآة الحقيقة</h2>
+                <div id="mirror-card" class="card">
+                    <div id="mirror-content">اضغط لقلب البطاقة</div>
+                </div>
+                <button id="mirror-next" class="btn-primary">التالي</button>
+                <button class="btn-secondary" onclick="showScreen('screen-2')">رجوع</button>
+            </div>
+        </section>
+
+        <section id="screen-tool-shower" class="screen">
+            <div class="tool-view">
+                <h2>توقيت الاستحمام</h2>
+                <div id="shower-timer">05:00</div>
+                <button id="shower-start" class="btn-primary">ابدأ</button>
+                <button id="shower-reset" class="btn-secondary">إعادة</button>
+                <button id="shower-done" class="btn-primary">أنهيت الاستحمام بنجاح</button>
+                <button class="btn-secondary" onclick="showScreen('screen-2')">رجوع</button>
+            </div>
+        </section>
+
         <!-- Screen 3: Victory -->
         <section id="screen-3" class="screen">
             <div class="victory-content">
