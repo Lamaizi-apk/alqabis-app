@@ -1,0 +1,15 @@
+{
+  "name": "alqabis",
+  "version": "1.0.0",
+  "description": "Mobile-first Android app for Al-Qabis",
+  "scripts": {
+    "build": "echo 'No build step required for static site'"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/android": "^6.0.0"
+  },
+  "author": "Lamaizi-apk",
+  "license": "ISC"
+}

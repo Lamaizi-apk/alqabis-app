@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>القابس</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>القابس</h1>
+    </header>
+
+    <main id="app-container">
+        <section id="tab1" class="tab-content active">
+            <h2>فصل الفكرة</h2>
+            <button id="unplug-btn" class="main-btn">اسحب القابس الآن</button>
+            <div id="mantras">
+                <p>أول حرف ← اسحب القابس ← زفير هادئ ← تحرّك</p>
+            </div>
+            <div id="breathing-pacer">تنفس: 4s دخول / 6s خروج</div>
+            <div id="timer">15:00</div>
+            <button class="action-btn">غسل الوجه</button>
+        </section>
+        <section id="tab2" class="tab-content">
+            <h2>الفخاخ</h2>
+            <div id="shower-timer">5:00</div>
+            <div class="card">فخ الفضول: «لا يهمني أن أعرف»</div>
+        </section>
+        <section id="tab3" class="tab-content">
+            <h2>المهارة</h2>
+            <div id="counters">سحب القابس: 0</div>
+            <button id="copy-summary">نسخ ليومياتي</button>
+        </section>
+        <section id="tab4" class="tab-content">
+            <h2>قاعدتي</h2>
+            <textarea id="anchor-text" placeholder="أدخل قاعدتك هنا"></textarea>
+            <button id="export-btn">تصدير</button>
+            <button id="import-btn">استيراد</button>
+        </section>
+    </main>
+
+    <nav class="bottom-nav">
+        <button class="nav-tab active" data-target="tab1">فصل</button>
+        <button class="nav-tab" data-target="tab2">الفخاخ</button>
+        <button class="nav-tab" data-target="tab3">المهارة</button>
+        <button class="nav-tab" data-target="tab4">القاعدة</button>
+    </nav>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
